@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>লাইভ বয়স (মিলিসেকেন্ডসহ)</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+}
+table {
+    border-collapse: collapse;
+    margin: auto;
+    width: 95%;
+    max-width: 700px;
+    background: #fff;
+}
+th, td {
+    border:  1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background: #e9ecef;
+}
+
+/* Heart Animation */
+.name {
+    font-weight: bold;
+}%
+.heart {
+    color: red;
+    margin-right: 6px;
+    display: inline-block;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.4); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.6; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>লাইভ বয়স হিসাব (মিলিসেকেন্ডসহ)</h1>
+
+<p style="text-align:center;">
+বর্তমান সময়: <span id="now"></span>
+</p>
+
+<table>
+<tr>
+    <th>নাম</th>
+    <th>জন্ম তারিখ</th>
+    <th>বর্তমান বয়স</th>
+</tr>
+
+<tr>
+    <td class="name"><span class="heart">♥</span>সাদিয়া</td>
+    <td>27-11-2007</td>
+    <td id="sadiasAge"></td>
+</tr>
+
+<tr>
+    <td class="name"><span class="heart">♥</span>তুলন</td>
+    <td>21-03-1999</td>
+    <td id="tulonsAge"></td>
+</tr>
+
+<tr>
+    <td class="name"><span class="heart">♥</span>ইব্রাহিম</td>
+    <td>27-02-2023</td>
+    <td id="ibrahimsAge"></td>
+</tr>
+
+</table>
+
+<p style="text-align:center;margin-top:15px;">
+<b>Marriage Date:</b> 13-03-2022
+</p>
+
+<script>
+function calculateLiveAge(dob) {
+    const now = new Date();
+
+    let years = now.getFullYear() - dob.getFullYear();
+    let months = now.getMonth() - dob.getMonth();
+    let days = now.getDate() - dob.getDate();
+    let hours = now.getHours() - dob.getHours();
+    let minutes = now.getMinutes() - dob.getMinutes();
+    let seconds = now.getSeconds() - dob.getSeconds();
+    let milliseconds = now.getMilliseconds() - dob.getMilliseconds();
+
+    if (milliseconds < 0) {
+        milliseconds += 1000;
+        seconds--;
+    }
+    if (seconds < 0) {
+        seconds += 60;
+        minutes--;
+    }
+    if (minutes < 0) {
+        minutes += 60;
+        hours--;
+    }
+    if (hours < 0) {
+        hours += 24;
+        days--;
+    }
+    if (days < 0) {
+        months--;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+    }
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    return `${years} বছর ${months} মাস ${days} দিন ${hours} ঘন্টা ${minutes} মিনিট ${seconds} সেকেন্ড ${milliseconds} মিলিসেকেন্ড`;
+}
+
+function update() {
+    const now = new Date();
+    document.getElementById("now").innerText = now.toLocaleString("bn-BD");
+
+    document.getElementById("sadiasAge").innerText =
+        calculateLiveAge(new Date(2007, 10, 27, 5, 20, 13, 200));
+
+    document.getElementById("tulonsAge").innerText =
+        calculateLiveAge(new Date(1999, 2, 21, 20, 30, 40, 100));
+
+    document.getElementById("ibrahimsAge").innerText =
+        calculateLiveAge(new Date(2023, 1, 27, 0, 0, 9, 500));
+}
+
+update();
+setInterval(update, 50); // smoother millisecond update
+</script>
+
+</body>
+</html>

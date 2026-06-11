@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>লাইভ বয়স (সেকেন্ডসহ)</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+    }
+    table {
+        border-collapse: collapse;
+        margin: auto;
+        width: 95%;
+        max-width: 700px;
+        background: #fff;
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+    }
+    th {
+        background: #e9ecef;
+    }
+</style>
+</head>
+<body>
+
+<h1>লাইভ বয়স হিসাব (সেকেন্ডসহ)</h1>
+<p style="text-align:center;">
+বর্তমান সময়: <span id="now"></span>
+</p>
+
+<table>
+    <tr>
+        <th>নাম</th>
+        <th>জন্ম তারিখ</th>
+        <th>বর্তমান বয়স</th>
+    </tr>
+    <tr>
+        <td>সাদিয়া</td>
+        <td>27-11-2007</td>
+        <td id="sadiasAge"></td>
+    </tr>
+    <tr>
+        <td>তুলন</td>
+        <td>21-03-1999</td>
+        <td id="tulonsAge"></td>
+    </tr>
+    <tr>
+        <td>ইব্রাহিম</td>
+        <td>27-02-2023</td>
+        <td id="ibrahimsAge"></td>
+    </tr>
+</table>
+
+<script>
+function calculateLiveAge(dob) {
+    const now = new Date();
+
+    let years = now.getFullYear() - dob.getFullYear();
+    let months = now.getMonth() - dob.getMonth();
+    let days = now.getDate() - dob.getDate();
+    let hours = now.getHours() - dob.getHours();
+    let minutes = now.getMinutes() - dob.getMinutes();
+    let seconds = now.getSeconds() - dob.getSeconds();
+
+    if (seconds < 0) {
+        seconds += 60;
+        minutes--;
+    }
+    if (minutes < 0) {
+        minutes += 60;
+        hours--;
+    }
+    if (hours < 0) {
+        hours += 24;
+        days--;
+    }
+    if (days < 0) {
+        months--;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+    }
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    return `${years} বছর ${months} মাস ${days} দিন ${hours} ঘন্টা ${minutes} মিনিট ${seconds} সেকেন্ড`;
+}
+
+function update() {
+    const now = new Date();
+    document.getElementById("now").innerText =
+        now.toLocaleString("bn-BD");
+
+    document.getElementById("sadiasAge").innerText =
+        calculateLiveAge(new Date(2007, 10, 27, 5, 20, 13));
+
+    document.getElementById("tulonsAge").innerText =
+        calculateLiveAge(new Date(1999, 2, 21, 20, 30, 40));
+
+    document.getElementById("ibrahimsAge").innerText =
+        calculateLiveAge(new Date(2023, 1, 27, 0, 0, 9));
+}
+
+update();
+setInterval(update, 1000);
+</script>
+Marrige Date
+</body>13.03.2022
+</html>
